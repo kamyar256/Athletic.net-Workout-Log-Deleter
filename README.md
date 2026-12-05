@@ -5,7 +5,7 @@ A lightweight browser bookmarklet for **Athletic.net** that automates deleting w
 > **Warning:** Deleted Athletic.net workout logs cannot be recovered. Make sure you start on the intended month before running.
 
 ## Easy Install (Drag & Drop)
-1. Open the **[Installation Page](https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/)**.
+1. Open the **[Installation Page](https://kamyar256.github.io/Athletic.net-Workout-Log-Deleter/)**.
 2. Drag the **Delete Athletic.net Logs** button onto your browser's bookmarks bar.
 
 ## Manual Install
