@@ -3,7 +3,7 @@
 A lightweight browser bookmarklet for **Athletic.net** that automates deleting workout log entries row by row, confirming deletion dialogs, and stepping backward through previous months until 6 consecutive empty months are encountered.
 
 > **Warning:** Deleted Athletic.net workout logs cannot be recovered. Make sure you start on the intended month before running.
-> You can later re-sync workouts from Strava or Garmin
+> You can later re-sync workouts from Strava or Garmin.
 > Don't worry, race results won't be deleted.
 
 ## Easy Install (Drag & Drop)
