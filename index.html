@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Install Workout Log Bulk Deleter</title>
+  <title>Athletic.net Workout Log Bulk Deleter</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -36,20 +36,26 @@
   </style>
 </head>
 <body>
-  <h1>Workout Log Bulk Deleter</h1>
-  <p>Drag the button below onto your browser's bookmarks bar:</p>
+  <h1>Athletic.net Workout Log Bulk Deleter</h1>
+  <p>Drag the button below onto your browser's bookmarks bar to install:</p>
 
   <p>
-    <a class="btn" href="javascript:(async function(){const sleep=ms=>new Promise(r=>setTimeout(r,ms));if(!confirm('Bulk Delete Workout Logs: This will automatically delete visible table rows and step through up to 6 empty prior months. Continue?'))return;let emptyMonths=0;console.log('Starting workout log delete...');while(emptyMonths<6){const rows=Array.from(document.querySelectorAll('table tr')).filter(tr=>tr.querySelector('td'));let delTarget=null;for(const r of rows){const icon=r.querySelector('.fa-trash, .fa-trash-alt, .fa-trash-can, [class*=&quot;trash&quot; i], [title*=&quot;Delete&quot; i], [aria-label*=&quot;Delete&quot; i]');if(icon){delTarget=icon.closest('button, a')||icon;break;}}if(delTarget){emptyMonths=0;delTarget.click();await sleep(80);const confirmBtns=Array.from(document.querySelectorAll('.modal button, .modal a, [role=&quot;dialog&quot;] button, .swal2-confirm, button'));const yesBtn=confirmBtns.find(b=>/^(yes|delete|confirm|ok)$/i.test(b.innerText.trim())&&b.offsetParent!==null);if(yesBtn){yesBtn.click();await sleep(150);}else{console.warn('Confirmation button not found. Stopping.');break;}}else{const monthHeader=Array.from(document.querySelectorAll('button, a, span, div, h2, h3')).find(el=>/^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}$/i.test(el.innerText.trim()));const navRoot=monthHeader?monthHeader.parentElement:document;const prevIcon=navRoot.querySelector('.fa-chevron-left, .fa-angle-left, [class*=&quot;chevron-left&quot; i], [class*=&quot;angle-left&quot; i], [title*=&quot;Previous&quot; i], [aria-label*=&quot;Previous&quot; i]')||document.querySelector('.fa-chevron-left, .fa-angle-left');const prevBtn=prevIcon?(prevIcon.closest('button, a')||prevIcon):null;if(prevBtn){emptyMonths++;console.log('Month clear. Moving to previous month...');prevBtn.click();await sleep(250);}else{console.log('Previous month arrow not found. Finished.');break;}}}alert('Bulk deletion stopped or completed.');})();">Delete Workout Logs</a>
+    <a class="btn" href="javascript:(async function(){const sleep=ms=>new Promise(r=>setTimeout(r,ms));if(!confirm('Athletic.net Bulk Delete: This will automatically delete visible workout log entries and step backward through up to 6 empty prior months. Continue?'))return;let emptyMonths=0;console.log('Starting Athletic.net workout log delete...');while(emptyMonths<6){const rows=Array.from(document.querySelectorAll('table tr')).filter(tr=>tr.querySelector('td'));let delTarget=null;for(const r of rows){const icon=r.querySelector('.fa-trash, .fa-trash-alt, .fa-trash-can, [class*=&quot;trash&quot; i], [title*=&quot;Delete&quot; i], [aria-label*=&quot;Delete&quot; i]');if(icon){delTarget=icon.closest('button, a')||icon;break;}}if(delTarget){emptyMonths=0;delTarget.click();await sleep(80);const confirmBtns=Array.from(document.querySelectorAll('.modal button, .modal a, [role=&quot;dialog&quot;] button, .swal2-confirm, button'));const yesBtn=confirmBtns.find(b=>/^(yes|delete|confirm|ok)$/i.test(b.innerText.trim())&&b.offsetParent!==null);if(yesBtn){yesBtn.click();await sleep(150);}else{console.warn('Confirmation button not found. Stopping.');break;}}else{const monthHeader=Array.from(document.querySelectorAll('button, a, span, div, h2, h3')).find(el=>/^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}$/i.test(el.innerText.trim()));const navRoot=monthHeader?monthHeader.parentElement:document;const prevIcon=navRoot.querySelector('.fa-chevron-left, .fa-angle-left, [class*=&quot;chevron-left&quot; i], [class*=&quot;angle-left&quot; i], [title*=&quot;Previous&quot; i], [aria-label*=&quot;Previous&quot; i]')||document.querySelector('.fa-chevron-left, .fa-angle-left');const prevBtn=prevIcon?(prevIcon.closest('button, a')||prevIcon):null;if(prevBtn){emptyMonths++;console.log('Month clear. Moving to previous month...');prevBtn.click();await sleep(250);}else{console.log('Previous month arrow not found. Finished.');break;}}}alert('Athletic.net bulk deletion stopped or completed.');})();">Delete Athletic.net Logs</a>
   </p>
+
+  <h2>How to Use</h2>
+  <ol>
+    <li>Open your workout log on <strong>Athletic.net</strong> (starting on the most recent month you want to clear).</li>
+    <li>Click <strong>Delete Athletic.net Logs</strong> in your bookmarks bar and confirm the prompt.</li>
+  </ol>
 
   <h2>Manual Installation</h2>
   <p>
-    Create a new bookmark in your browser, name it <strong>Delete Workout Logs</strong>, and paste the bookmarklet URI from the repository's <code>README.md</code> into the URL field.
+    Create a new bookmark in your browser, name it <strong>Delete Athletic.net Logs</strong>, and paste the bookmarklet URI from the repository's <code>README.md</code> into the URL field.
   </p>
 
   <div class="warn">
-    <strong>Caution:</strong> This script permanently deletes matching rows and confirms dialogs automatically. Test on a small set or back up data first.
+    <strong>Caution:</strong> Deleted Athletic.net workout entries cannot be undone. Double-check which month you start on before running.
   </div>
 </body>
 </html>

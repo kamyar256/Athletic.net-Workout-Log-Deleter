@@ -1,13 +1,18 @@
+/**
+ * Athletic.net Workout Log Bulk Deleter
+ * Automatically deletes workout log entries on Athletic.net and steps backward
+ * through prior months until 6 consecutive empty months are encountered.
+ */
 (async function () {
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const proceed = confirm(
-    "Bulk Delete Workout Logs: This will automatically delete visible table rows and step through up to 6 empty prior months. Continue?"
+    "Athletic.net Bulk Delete: This will automatically delete visible workout log entries and step backward through up to 6 empty prior months. Continue?"
   );
   if (!proceed) return;
 
   let emptyMonths = 0;
-  console.log("Starting workout log delete...");
+  console.log("Starting Athletic.net workout log delete...");
 
   while (emptyMonths < 6) {
     const rows = Array.from(document.querySelectorAll("table tr")).filter((tr) =>
@@ -77,5 +82,5 @@
     }
   }
 
-  alert("Bulk deletion stopped or completed.");
+  alert("Athletic.net bulk deletion stopped or completed.");
 })();
