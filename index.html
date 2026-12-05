@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Install Workout Log Bulk Deleter</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 3.5rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+      color: #1f2328;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #0969da;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: grab;
+    }
+    .btn:hover {
+      background: #0550ae;
+    }
+    .warn {
+      background: #fff8c5;
+      border: 1px solid #d4a72c;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Workout Log Bulk Deleter</h1>
+  <p>Drag the button below onto your browser's bookmarks bar:</p>
+
+  <p>
+    <a class="btn" href="javascript:(async function(){const sleep=ms=>new Promise(r=>setTimeout(r,ms));if(!confirm('Bulk Delete Workout Logs: This will automatically delete visible table rows and step through up to 6 empty prior months. Continue?'))return;let emptyMonths=0;console.log('Starting workout log delete...');while(emptyMonths<6){const rows=Array.from(document.querySelectorAll('table tr')).filter(tr=>tr.querySelector('td'));let delTarget=null;for(const r of rows){const icon=r.querySelector('.fa-trash, .fa-trash-alt, .fa-trash-can, [class*=&quot;trash&quot; i], [title*=&quot;Delete&quot; i], [aria-label*=&quot;Delete&quot; i]');if(icon){delTarget=icon.closest('button, a')||icon;break;}}if(delTarget){emptyMonths=0;delTarget.click();await sleep(80);const confirmBtns=Array.from(document.querySelectorAll('.modal button, .modal a, [role=&quot;dialog&quot;] button, .swal2-confirm, button'));const yesBtn=confirmBtns.find(b=>/^(yes|delete|confirm|ok)$/i.test(b.innerText.trim())&&b.offsetParent!==null);if(yesBtn){yesBtn.click();await sleep(150);}else{console.warn('Confirmation button not found. Stopping.');break;}}else{const monthHeader=Array.from(document.querySelectorAll('button, a, span, div, h2, h3')).find(el=>/^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}$/i.test(el.innerText.trim()));const navRoot=monthHeader?monthHeader.parentElement:document;const prevIcon=navRoot.querySelector('.fa-chevron-left, .fa-angle-left, [class*=&quot;chevron-left&quot; i], [class*=&quot;angle-left&quot; i], [title*=&quot;Previous&quot; i], [aria-label*=&quot;Previous&quot; i]')||document.querySelector('.fa-chevron-left, .fa-angle-left');const prevBtn=prevIcon?(prevIcon.closest('button, a')||prevIcon):null;if(prevBtn){emptyMonths++;console.log('Month clear. Moving to previous month...');prevBtn.click();await sleep(250);}else{console.log('Previous month arrow not found. Finished.');break;}}}alert('Bulk deletion stopped or completed.');})();">Delete Workout Logs</a>
+  </p>
+
+  <h2>Manual Installation</h2>
+  <p>
+    Create a new bookmark in your browser, name it <strong>Delete Workout Logs</strong>, and paste the bookmarklet URI from the repository's <code>README.md</code> into the URL field.
+  </p>
+
+  <div class="warn">
+    <strong>Caution:</strong> This script permanently deletes matching rows and confirms dialogs automatically. Test on a small set or back up data first.
+  </div>
+</body>
+</html>
